@@ -1,0 +1,22 @@
+name: fetch-video
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+      name:
+        required: true
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -L --fail -o "${{ inputs.name }}" "${{ inputs.url }}"
+          git config user.name "utl-bot"
+          git config user.email "utl-bot@users.noreply.github.com"
+          git add "${{ inputs.name }}"
+          git commit -m "Add ${{ inputs.name }}"
+          git push
